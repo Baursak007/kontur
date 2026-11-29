@@ -27,6 +27,11 @@ Vite + React + Tailwind 4 + Three.js (R3F, drei) + GSAP ScrollTrigger + Lenis.
       three/useUpholstery.js  материал обивки с плавной сменой цвета
       ui/                     секции, шапка, загрузчик, конфигуратор
 
+## Тексты, каталог, контакты
+- Тексты на трёх языках: src/i18n/strings.js.
+- Товары и цены: CATALOG в src/config/product.js.
+- WhatsApp, почта, Instagram: CONTACTS там же.
+
 ## Своя модель
 Файл: public/models/chair.glb. Подробные инструкции по экспорту — в начале
 src/three/GltfChair.jsx.
@@ -35,7 +40,7 @@ src/three/GltfChair.jsx.
 - Кресло стоит не там: числа в config/poses.js.
 - Смотрит не в ту сторону: MODEL.rotationY.
 - Сильнее или слабее реакция на мышь: множители 0.22 и 0.08 в three/Rig.jsx.
-- Заявки в WhatsApp: PRODUCT.whatsapp.
+- Заявки в WhatsApp: CONTACTS.whatsapp.
 
 ## Перед публикацией
 Название, цена и характеристики вымышлены для демонстрации — замените на реальные.

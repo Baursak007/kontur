@@ -1,8 +1,10 @@
 import { useProgress } from '@react-three/drei'
+import { useLanguage } from '../i18n/LanguageContext.jsx'
 
 /** Индикатор загрузки ассетов (появляется, только когда есть что грузить). */
 export default function LoaderOverlay() {
   const { active, progress } = useProgress()
+  const { t } = useLanguage()
   return (
     <div
       role="status"
@@ -10,7 +12,7 @@ export default function LoaderOverlay() {
     >
       {active && (
         <>
-          <p>Загружаем модель: {Math.round(progress)}%</p>
+          <p>{t.loading}: {Math.round(progress)}%</p>
           <div className="mt-2 h-px bg-white/20">
             <div className="h-px bg-white transition-[width] duration-300" style={{ width: `${progress}%` }} />
           </div>

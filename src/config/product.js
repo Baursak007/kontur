@@ -1,14 +1,28 @@
 // Всё, что обычно меняют под свой магазин, лежит здесь.
 // Название, цена и характеристики — ПРИМЕРЫ. Замените на реальные перед публикацией.
 
+const PRODUCT_PRICE = 489000
+
 export const PRODUCT = {
   brand: 'Контур',
-  name: 'Кресло Контур 01',
-  price: 489000,
+  price: PRODUCT_PRICE,
   currency: '₸',
-  // Номер продавца в формате 7XXXXXXXXXX. Пусто = кнопка копирует текст заявки.
-  whatsapp: '',
 }
+
+// Контакты видны всем посетителям. Пустые поля не показываются.
+export const CONTACTS = {
+  whatsapp: '', // формат 7XXXXXXXXXX; пусто = кнопка копирует текст заявки
+  email: '',
+  instagram: '', // только имя профиля, без @
+}
+
+// Каталог. Названия и описания лежат в src/i18n/strings.js под тем же id.
+export const CATALOG = [
+  { id: 'chair', price: PRODUCT_PRICE, size: '82 × 84 × 91', upholstered: true },
+  { id: 'sofa', price: 890000, size: '210 × 92 × 82', upholstered: true },
+  { id: 'ottoman', price: 129000, size: '60 × 60 × 43', upholstered: true },
+  { id: 'table', price: 179000, size: '50 × 50 × 52', upholstered: false },
+]
 
 // Файл кладётся в public/models/. Если его нет, показывается процедурное кресло.
 export const MODEL = {
@@ -20,16 +34,16 @@ export const MODEL = {
 }
 
 export const COLORS = [
-  { id: 'oat', label: 'Овсяный', hex: '#c9bda9' },
-  { id: 'cognac', label: 'Коньяк', hex: '#8a4b2a' },
-  { id: 'moss', label: 'Мох', hex: '#4f5a45' },
-  { id: 'ink', label: 'Чернильный', hex: '#27344d' },
-  { id: 'graphite', label: 'Графит', hex: '#3b3d40' },
+  { id: 'oat', hex: '#c9bda9' },
+  { id: 'cognac', hex: '#8a4b2a' },
+  { id: 'moss', hex: '#4f5a45' },
+  { id: 'ink', hex: '#27344d' },
+  { id: 'graphite', hex: '#3b3d40' },
 ]
 
 export const FINISHES = [
-  { id: 'boucle', label: 'Букле', roughness: 0.95, sheen: 1, clearcoat: 0, bump: 1.4 },
-  { id: 'leather', label: 'Кожа', roughness: 0.46, sheen: 0, clearcoat: 0.35, bump: 0.35 },
+  { id: 'boucle', roughness: 0.95, sheen: 1, clearcoat: 0, bump: 1.4 },
+  { id: 'leather', roughness: 0.46, sheen: 0, clearcoat: 0.35, bump: 0.35 },
 ]
 
 export const formatPrice = (value) =>

@@ -1,16 +1,16 @@
-// Цифры в этом блоке — примеры, замените на данные поставщика
+import { useLanguage } from '../i18n/LanguageContext.jsx'
+
 export default function Materials() {
+  const { t } = useLanguage()
   return (
     <section id="materials" data-section className="story-section">
       <article className="glass card">
-        <h2 className="section-title">Фактура, которую хочется трогать</h2>
-        <p>
-          Плотное букле с объёмной петлёй или мягкая анилиновая кожа. Букле рассеивает свет и выглядит тёплым,
-          кожа даёт спокойный блеск и со временем приобретает патину.
-        </p>
+        <h2 className="section-title">{t.materials.title}</h2>
+        <p>{t.materials.text}</p>
         <dl className="mt-7 grid grid-cols-2 gap-6">
-          <div><dt className="stat">100 000</dt><dd>циклов истирания ткани по Мартиндейлу</dd></div>
-          <div><dt className="stat">1,2 мм</dt><dd>толщина натуральной кожи</dd></div>
+          {t.materials.stats.map(([value, label]) => (
+            <div key={label}><dt className="stat">{value}</dt><dd>{label}</dd></div>
+          ))}
         </dl>
       </article>
     </section>
