@@ -13,8 +13,8 @@ export default function LoaderOverlay() {
       {active && (
         <>
           <p>{t.loading}: {Math.round(progress)}%</p>
-          <div className="mt-2 h-px bg-white/20">
-            <div className="h-px bg-white transition-[width] duration-300" style={{ width: `${progress}%` }} />
+          <div className="loader-track mt-2 h-px">
+            <div className="loader-bar h-px transition-[width] duration-300" style={{ width: `${progress}%` }} />
           </div>
         </>
       )}

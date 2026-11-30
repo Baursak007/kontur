@@ -42,8 +42,11 @@ const ART = {
 export default function ProductArt({ id, fill }) {
   return (
     <svg viewBox="0 0 260 200" className="art" aria-hidden="true">
-      <ellipse cx="130" cy="178" rx="100" ry="9" fill="#0000000f" />
-      {ART[id](fill)}
+      <ellipse className="art-shadow" cx="130" cy="178" rx="100" ry="9" fill="#00000018" />
+      <g className="art-float">
+        {/* key перезапускает анимацию при смене цвета */}
+        <g key={fill} className="art-body">{ART[id](fill)}</g>
+      </g>
     </svg>
   )
 }

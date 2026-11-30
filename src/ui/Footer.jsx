@@ -1,4 +1,4 @@
-import { CONTACTS, PRODUCT } from '../config/product.js'
+import { CONTACTS, MODEL, PRODUCT } from '../config/product.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 
 export default function Footer() {
@@ -10,17 +10,17 @@ export default function Footer() {
   ].filter(Boolean)
 
   return (
-    <footer className="footer">
+    <footer className="footer i18n">
       <div className="mx-auto max-w-5xl">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {t.footer.blocks.map(([title, text]) => (
-            <div key={title}>
-              <h2 className="font-medium text-white">{title}</h2>
+          {t.footer.blocks.map(([title, text], i) => (
+            <div key={i}>
+              <h2 className="footer-title">{title}</h2>
               <p className="mt-2">{text}</p>
             </div>
           ))}
           <div>
-            <h2 className="font-medium text-white">{t.footer.contacts}</h2>
+            <h2 className="footer-title">{t.footer.contacts}</h2>
             {links.length ? (
               <ul className="mt-2 space-y-1">
                 {links.map(([label, href]) => (
@@ -32,9 +32,10 @@ export default function Footer() {
             )}
           </div>
         </div>
-        <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-6">
+        {MODEL.credit && <p className="mt-10 text-xs">3D: {MODEL.credit}</p>}
+        <div className="mt-12 flex flex-wrap justify-between gap-4 footer-line pt-6">
           <p>© {new Date().getFullYear()} {PRODUCT.brand}. {t.footer.demo}</p>
-          <a href="#top" className="nav-link text-white">{t.footer.top}</a>
+          <a href="#top" className="nav-link">{t.footer.top}</a>
         </div>
       </div>
     </footer>

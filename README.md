@@ -32,6 +32,11 @@ Vite + React + Tailwind 4 + Three.js (R3F, drei) + GSAP ScrollTrigger + Lenis.
 - Товары и цены: CATALOG в src/config/product.js.
 - WhatsApp, почта, Instagram: CONTACTS там же.
 
+## Фото в каталоге
+Положите файл в public/catalog/ и добавьте товару в CATALOG поле image,
+например image: 'catalog/sofa.jpg'. Используйте только свои фото или фото
+с разрешения правообладателя.
+
 ## Своя модель
 Файл: public/models/chair.glb. Подробные инструкции по экспорту — в начале
 src/three/GltfChair.jsx.

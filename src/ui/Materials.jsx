@@ -8,8 +8,8 @@ export default function Materials() {
         <h2 className="section-title">{t.materials.title}</h2>
         <p>{t.materials.text}</p>
         <dl className="mt-7 grid grid-cols-2 gap-6">
-          {t.materials.stats.map(([value, label]) => (
-            <div key={label}><dt className="stat">{value}</dt><dd>{label}</dd></div>
+          {t.materials.stats.map(([value, label], i) => (
+            <div key={i}><dt className="stat">{value}</dt><dd>{label}</dd></div>
           ))}
         </dl>
       </article>

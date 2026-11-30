@@ -17,14 +17,14 @@ class ModelBoundary extends Component {
   }
 }
 
-/** true, если файл реально лежит на сервере (dev-сервер на 404 может вернуть HTML). */
+/** null, пока проверяем; true, если файл лежит на сервере (на 404 может прийти HTML). */
 function useFileExists(url) {
-  const [exists, setExists] = useState(false)
+  const [exists, setExists] = useState(null)
   useEffect(() => {
     const controller = new AbortController()
     fetch(url, { method: 'HEAD', signal: controller.signal })
       .then((r) => setExists(r.ok && !r.headers.get('content-type')?.includes('text/html')))
-      .catch(() => {})
+      .catch((error) => error.name !== 'AbortError' && setExists(false))
     return () => controller.abort()
   }, [url])
   return exists
@@ -33,12 +33,14 @@ function useFileExists(url) {
 export default function ChairModel(props) {
   const exists = useFileExists(MODEL.url)
   const fallback = <ProceduralChair {...props} />
+  // Запасное кресло не мелькает перед настоящей моделью
+  if (exists === null) return null
   if (!exists) return fallback
 
   return (
     <ModelBoundary fallback={fallback}>
-      {/* Пока GLB грузится, видно процедурное кресло и индикатор */}
-      <Suspense fallback={fallback}>
+      {/* Пока GLB грузится, виден только индикатор загрузки */}
+      <Suspense fallback={null}>
         <GltfChair url={MODEL.url} {...props} />
       </Suspense>
     </ModelBoundary>

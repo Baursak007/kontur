@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1c1e21" />
+    <script>
+      // Тема выбирается до отрисовки: сохранённая или системная
+      ;(function () {
+        var theme
+        try { theme = localStorage.getItem('theme') } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        }
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
     <title>Контур — дизайнерская мебель</title>
     <meta name="description" content="Демо-витрина дизайнерской мебели с интерактивной 3D-моделью и выбором обивки." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />

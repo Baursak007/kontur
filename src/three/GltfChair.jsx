@@ -44,7 +44,10 @@ export default function GltfChair({ url, color, finish }) {
     const box = new Box3().setFromObject(object)
     const size = box.getSize(new Vector3())
     const center = box.getCenter(new Vector3())
-    const scale = MODEL.height / (size.y || 1)
+    const scale = Math.min(
+      MODEL.height / (size.y || 1),
+      (MODEL.width ?? 1.6) / (Math.max(size.x, size.z) || 1),
+    )
     return { object, scale, offset: [-center.x, -box.min.y, -center.z] }
   }, [scene])
 
@@ -63,6 +66,7 @@ export default function GltfChair({ url, color, finish }) {
       if (source.map) upholstery.map = source.map
       if (source.normalMap) {
         upholstery.normalMap = source.normalMap
+        upholstery.normalScale.copy(source.normalScale)
         upholstery.bumpMap = null
       }
       if (source.aoMap) upholstery.aoMap = source.aoMap
@@ -70,6 +74,13 @@ export default function GltfChair({ url, color, finish }) {
       const next = list.map((m) => (matches(m) ? upholstery : m))
       node.material = Array.isArray(node.material) ? next : next[0]
     })
+
+    // В режиме разработки: имена материалов модели видны в консоли (F12)
+    if (import.meta.env.DEV) {
+      const names = new Set()
+      model.object.traverse((n) => n.isMesh && [n.material].flat().forEach((m) => names.add(m.name)))
+      console.info('Материалы модели:', [...names].join(', '))
+    }
 
     if (!originals.length) {
       console.warn(`В модели нет материала с именем из списка: ${MODEL.upholsteryNames.join(', ')}`)

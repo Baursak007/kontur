@@ -6,12 +6,12 @@ export default function Purchase({ color, setColor, finish, setFinish, onOrder }
   const { t } = useLanguage()
   return (
     <section id="buy" data-section className="story-section story-section--right">
-      <article className="glass glass--light card">
+      <article className="glass card">
         <h2 className="section-title">{t.buy.title}</h2>
 
         <fieldset className="mt-5">
           <legend>{t.buy.material}: {t.finishes[finish.id]}</legend>
-          <div className="mt-3 inline-flex rounded-full bg-black/5 p-1">
+          <div className="segments mt-3 inline-flex rounded-full p-1">
             {FINISHES.map((item) => (
               <label key={item.id} className="segment">
                 <input type="radio" name="finish" className="sr-only" checked={item.id === finish.id} onChange={() => setFinish(item)} />
@@ -26,7 +26,7 @@ export default function Purchase({ color, setColor, finish, setFinish, onOrder }
           <Swatches name="color" value={color.id} onChange={setColor} />
         </fieldset>
 
-        <p className="mt-6 text-3xl font-light tracking-tight">{formatPrice(PRODUCT.price)}</p>
+        <p className="price mt-6 text-3xl font-light tracking-tight">{formatPrice(PRODUCT.price)}</p>
         <button type="button" className="button mt-4 w-full" onClick={onOrder}>{t.buy.button}</button>
       </article>
     </section>
